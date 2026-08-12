@@ -1,0 +1,67 @@
+dataset:
+  name: "airbnb_dataset"
+  format: csv
+
+columns:
+
+  id:
+    type: integer
+    nullable: false
+    unique: true
+
+  name:
+    type: string
+    nullable: true
+
+  host_id:
+    type: integer
+    nullable: false
+
+  host_name:
+    type: string
+    nullable: false
+  
+  lat:
+    type: float
+    nullable: false
+    min: -90
+    max: 90
+
+  lat:
+    type: float
+    nullable: false
+    min: -180
+    max: 180
+
+  room_type:
+    type: string
+    nullable: false
+    allowed_values:
+      - Entire home/apt
+      - Private room
+      - Shared room
+      - Hotel room
+
+  price:
+    type: float
+    nullable: false
+    min: 0
+
+  minimum_nights:
+    type: integer
+    nullable: false
+    min: 1
+
+  country:
+    type: string
+    nullable: false
+
+  country_code:
+    type: string
+    nullable: false
+
+  number_of_reviews:
+    type: integer
+    nullable: true
+    min: 0
+
