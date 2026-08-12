@@ -2,8 +2,9 @@ from pathlib import Path
 import pandas as pd
 import numpy as np
 import json
+from typing import Union
 
-from utils.logger import Logger
+from src.utils.logger import Logger
 
 
 def _json_default(value):
@@ -15,7 +16,7 @@ def _json_default(value):
 
 class FileWriter:
     @staticmethod
-    def csv(df: pd.DataFrame, path: str | Path) -> None:
+    def csv(df: pd.DataFrame, path: Union[str, Path]) -> None:
         path = Path(path)
         path.parent.mkdir(parents=True, exist_ok=True)
 
@@ -29,7 +30,7 @@ class FileWriter:
         )
 
     @staticmethod
-    def json(data: dict, path: str | Path) -> None:
+    def json(data: dict, path: Union[str, Path]) -> None:
         path = Path(path)
         path.parent.mkdir(parents=True, exist_ok=True)
 
@@ -42,7 +43,7 @@ class FileWriter:
         )
 
     @staticmethod
-    def excel(df: pd.DataFrame, path: str | Path) -> None:
+    def excel(df: pd.DataFrame, path: Union[str, Path]) -> None:
         path = Path(path)
         path.parent.mkdir(parents=True, exist_ok=True)
 
@@ -54,7 +55,7 @@ class FileWriter:
         )
 
     @staticmethod
-    def text(text: str, path: str | Path) -> None:
+    def text(text: str, path: Union[str, Path]) -> None:
         path = Path(path)
         path.parent.mkdir(parents=True, exist_ok=True)
 
