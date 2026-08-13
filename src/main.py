@@ -36,3 +36,8 @@ FileWriter.json(
     profiler.to_report(),
     "reports/profiling/profile_report.json"
 )
+Logger.info(
+    "Profiling Completed",
+    column_summary="reports/profiling/column_summary.csv",
+    profile_report="reports/profiling/profile_report.json",
+)
