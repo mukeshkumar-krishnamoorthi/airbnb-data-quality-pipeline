@@ -2,7 +2,6 @@ import pandas as pd
 import pytest
 
 from src.ingestion.reader import FileReader
-from src.configs.loader import load_yaml_config
 
 
 @pytest.fixture
@@ -15,18 +14,32 @@ def df():
     })
 
 
-def test_valid_csv_loads(tmp_path):
+def test_valid_csv_loads(tmp_path, df):
     csv_file = tmp_path / "airbnb.csv"
 
-    csv_file.write_text(
-        "id,name,price\n"
-        "1,Alice,100\n"
-        "2,Bob,200\n"
-    )
+    df.to_csv(csv_file, index=False)
 
     reader = FileReader(csv_file)
     result = reader.read_csv()
 
-    assert result.row_count == 2
-    assert result.column_count == 3
-    assert result.source_file == str(csv_file)
+    assert result.row_count == 5, "CSV should contain 2 rows"
+    assert result.column_count == 4, "CSV should contain 3 columns"
+    assert result.source_file == str(csv_file), (
+        "source_file should match the input CSV path"
+    )
+
+
+def test_file_does_not_exist(tmp_path):
+    csv_file = tmp_path / "airbnb.csv"
+
+    reader = FileReader(csv_file)
+
+    with pytest.raises(FileNotFoundError):
+        reader.read_csv()
+
+
+def test_directory_is_not_valid_file(tmp_path):
+    reader = FileReader(tmp_path)
+
+    with pytest.raises(ValueError):
+        reader.read_csv()
