@@ -15,11 +15,11 @@ def dirty_airbnb_df():
             "Luxury Room",
             "Luxury Room"
         ],
-        "price": [150, -85, 120, 0, 75],
+        "price": [100, -85, 110, 130, 1000],
         "minimum_nights": [2, 1, -3, 1, 2],
         "number_of_reviews": [25, 10, None, 5, 5],
         "reviews_per_month": [2.5, 1.2, 0.0, None, None],
-        "availability_365": [180, 250, 120, 400, 90],
+        "availability_365": [180, 250, 120, "90", "test"],
         "room_type": [
             "Entire home/apt",
             "Private room",
@@ -48,7 +48,8 @@ def test_numeric_column_profile_flags_outlier(dirty_airbnb_df):
 
     assert profile["missing"] == 0
     assert profile["min"] == -85
-    assert profile["max"] == 150
+    assert profile["max"] == 1000
+    assert profile["outliers_iqr"] == 2
 
 
 def test_categorical_column_profile(dirty_airbnb_df):
@@ -68,3 +69,14 @@ def test_column_summary_shape(dirty_airbnb_df):
 
     assert list(summary['Column']) == list(dirty_airbnb_df.columns)
     assert len(summary) == dirty_airbnb_df.shape[1]
+
+
+def test_column_type_anomaly(dirty_airbnb_df):
+    profile = DataProfiler(dirty_airbnb_df).profile_column("availability_365")
+
+    assert profile["observed_types"] == {
+        "int": 3,
+        "str": 2,
+    }
+    assert profile["type_count"] == 2
+    assert profile["type_anomaly"] is True
